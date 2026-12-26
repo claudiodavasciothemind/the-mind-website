@@ -52,6 +52,7 @@ content:
       - {"name": "contact_kicker_size", "label": "Contatti - Dimensione frase piccola (px, 0 = originale)", "type": "number", "options": {"min": 0, "max": 100}}
       - {"name": "contact_line_1_size", "label": "Contatti - Dimensione prima riga (px, 0 = originale)", "type": "number", "options": {"min": 0, "max": 200}}
       - {"name": "contact_line_2_size", "label": "Contatti - Dimensione seconda riga (px, 0 = originale)", "type": "number", "options": {"min": 0, "max": 200}}
+      - {"name": "about_image", "label": "Fotografia del regista", "type": "image"}
       - {"name": "about_paragraph_1", "label": "Biografia - paragrafo 1", "type": "text"}
       - {"name": "about_paragraph_2", "label": "Biografia - paragrafo 2", "type": "text"}
       - {"name": "about_paragraph_3", "label": "Biografia - paragrafo 3", "type": "text"}

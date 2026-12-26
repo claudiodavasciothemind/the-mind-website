@@ -94,3 +94,7 @@
 #making-of-section {
   padding-top: 0;
 }
+
+.project-page-details:has(+ #making-of-section:not([style*="display"])) {
+  padding-bottom: 80px;
+}

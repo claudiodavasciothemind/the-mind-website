@@ -72,6 +72,9 @@ content:
       - {"name": "year", "label": "Anno", "type": "string"}
       - {"name": "format", "label": "Durata e formato", "type": "string"}
       - {"name": "video_url", "label": "Link video YouTube", "type": "string"}
+      - {"name": "making_of_title", "label": "Titolo making of", "type": "string"}
+      - {"name": "making_of_description", "label": "Descrizione making of", "type": "text"}
+      - {"name": "making_of_video_url", "label": "Link YouTube making of", "type": "string"}
       - {"name": "image", "label": "Fotogramma o locandina", "type": "image"}
       - {"name": "homepage_label", "label": "Etichetta homepage", "type": "string"}
       - {"name": "homepage_kicker", "label": "Sottotitolo breve", "type": "string"}

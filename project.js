@@ -72,6 +72,36 @@ function render(f) {
  if(f.image && /^(\/images\/|images\/|https?:\/\/)/.test(f.image))hero.style.setProperty('--project-image',`url("${f.image.replace(/"/g,'%22')}")`);
  else {const fallback = f.videoId || (()=>{try{let u=new URL(f.video_url||'');return u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v');}catch(e){return ''}})();if(fallback)hero.style.setProperty('--project-image',`url("https://i.ytimg.com/vi/${fallback}/maxresdefault.jpg")`);if(window.TheMindImages)window.TheMindImages.applyProject(id,hero);}
  document.querySelector('meta[name=description]').content=f.description||'';
+
+ const makingSection = document.getElementById('making-of-section');
+ const makingVideo = document.getElementById('making-of-video');
+
+ if (makingSection && makingVideo) {
+   makingSection.style.display = 'none';
+   makingVideo.removeAttribute('src');
+
+   if (f.making_of_video_url) {
+     try {
+       const u = new URL(f.making_of_video_url.trim());
+       let videoId = '';
+
+       if (u.hostname === 'youtu.be') {
+         videoId = u.pathname.split('/')[1];
+       } else if (['www.youtube.com', 'youtube.com', 'm.youtube.com'].includes(u.hostname)) {
+         videoId = u.searchParams.get('v') || u.pathname.split('/')[2];
+       }
+
+       if (/^[A-Za-z0-9_-]{11}$/.test(videoId)) {
+         show('#making-of-title', f.making_of_title || 'THE MAKING OF');
+         show('#making-of-description', f.making_of_description);
+         makingVideo.src = 'https://www.youtube.com/embed/' + videoId;
+         makingSection.style.removeProperty('display');
+       }
+     } catch (e) {
+       console.warn('Invalid making of URL', e);
+     }
+   }
+ }
 }
 render(films[id]);
 fetch('data/films.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('CMS data unavailable');return r.json()}).then(list=>render(list.find(f=>f.slug===id && f.visible!==false))).catch(()=>{});

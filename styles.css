@@ -98,3 +98,25 @@
 .project-page-details:has(+ #making-of-section:not([style*="display"])) {
   padding-bottom: 80px;
 }
+/* Fotografia del regista - ABOUT */
+.about-portrait {
+  width: 100%;
+  max-width: 650px;
+  margin-top: 35px;
+}
+
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    #000 35%,
+    transparent 75%
+  );
+  mask-image: radial-gradient(
+    ellipse at center,
+    #000 35%,
+    transparent 75%
+  );
+}

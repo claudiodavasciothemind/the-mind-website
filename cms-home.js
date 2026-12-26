@@ -541,7 +541,14 @@
         s.about_paragraph_2,
         s.about_paragraph_3
       ].forEach((p, i) => safeText(ps[i], p));
+    // Fotografia del regista
+    const portrait = document.getElementById('about-portrait');
+    const portraitImage = document.getElementById('about-image');
 
+    if (portrait && portraitImage && s.about_image) {
+      portraitImage.src = s.about_image.replace(/^\/images\//, 'images/');
+      portrait.hidden = false;
+    }
       // Email di contatto
       if (s.contact_email) {
         document.querySelectorAll(
